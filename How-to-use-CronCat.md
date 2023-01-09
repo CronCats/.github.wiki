@@ -17,5 +17,27 @@ Later in this page, we'll cover how the agent works, how anyone can sign up (on-
 
 ## Tasks
 
+When a task is created, it's given several important pieces of information:
 
+- Interval: when and how often the task should execute
+- Boundary
+- Actions
+- Rules
+- Fee
 
+### Interval
+
+The interval of a task determines when it should and should not run. There are currently [four types](https://github.com/CronCats/cw-croncat/blob/main/packages/cw-croncat-core/src/types.rs#L75-L87) of intervals:
+
+- Once: execute this task once. It's not recurring. As soon as the task is executed and the DAO and agent are paid the fees specified in the CronCat configuration, return the remainder to the task creator.
+- Immediate
+- Block
+- Cron:
+
+### Boundary
+
+### Actions
+
+### Rules
+
+### Fee
