@@ -27,7 +27,7 @@ When a task is created, it's given several important pieces of information:
 
 ### Interval
 
-The interval of a task determines when it should and should not run. There are currently [four types](https://github.com/CronCats/cw-croncat/blob/main/packages/cw-croncat-core/src/types.rs#L75-L87) of intervals:
+The interval of a task determines when it should and should not run. There are currently [four types](https://github.com/CronCats/cw-croncat/blob/3bf16277abc4b5c3a6b8affef5814bd0bc08e2bb/packages/cw-croncat-core/src/types.rs#L75-L87) of intervals:
 
 - Once: execute this task once. It's not recurring. As soon as the task is executed and the DAO and agent are paid the fees specified in the CronCat configuration, return the remainder to the task creator.
 - Immediate: execute the task immediately. A task with and **immediate** interval can be recurring, depending on the the set boundaries. Some tasks may wish to include queries and transforms, which determine whether a task should execute.
@@ -36,8 +36,27 @@ The interval of a task determines when it should and should not run. There are c
 
 ### Boundary
 
+A boundary specifies a window when a task window begins and/or ends. Boundaries are optional, and when `null` is provided, the task executes any time.
+
+Let's take a toy example: perhaps an art project wants to mint NFTs every hour for the month of February. A start and end boundary can be specified.
+
+Boundaries have [two types](https://github.com/CronCats/cw-croncat/blob/3bf16277abc4b5c3a6b8affef5814bd0bc08e2bb/packages/cw-croncat-core/src/types.rs#L90-L99):
+
+- Height
+- Time
+
 ### Actions
 
 ### Queries & Transforms
 
 ### Fee
+
+## Examples
+
+### Using `junod`
+
+### Shell script
+
+### From a smart contract
+
+### Using CosmJS
