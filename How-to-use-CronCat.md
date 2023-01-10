@@ -22,7 +22,7 @@ When a task is created, it's given several important pieces of information:
 - Interval: when and how often the task should execute
 - Boundary
 - Actions
-- Rules
+- Queries & Transforms
 - Fee
 
 ### Interval
@@ -30,14 +30,14 @@ When a task is created, it's given several important pieces of information:
 The interval of a task determines when it should and should not run. There are currently [four types](https://github.com/CronCats/cw-croncat/blob/main/packages/cw-croncat-core/src/types.rs#L75-L87) of intervals:
 
 - Once: execute this task once. It's not recurring. As soon as the task is executed and the DAO and agent are paid the fees specified in the CronCat configuration, return the remainder to the task creator.
-- Immediate
-- Block
-- Cron:
+- Immediate: execute the task immediately. A task with and **immediate** interval can be recurring, depending on the the set boundaries. Some tasks may wish to include queries and transforms, which determine whether a task should execute.
+- Block: execute at a given block height. Depending on the **boundaries** on the task, this can be recurring. For instance, setting a **Block** interval of 100 means the task will execute every 100 blocks, if the boundary and query/transforms allow.
+- Cron: executes the task at a given time. This uses the [cron spec](https://en.wikipedia.org/wiki/Cron#Cron_expression) that looks something like this: `19 */1 * * *`. That cron string says, "execute this task every hour at the 19th minute." There are helpful websites to interpret cron strings, like [this one](https://crontab.guru/#19_*/1_*_*_*).
 
 ### Boundary
 
 ### Actions
 
-### Rules
+### Queries & Transforms
 
 ### Fee
