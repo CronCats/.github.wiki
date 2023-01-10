@@ -47,9 +47,19 @@ Boundaries have [two types](https://github.com/CronCats/cw-croncat/blob/3bf16277
 
 ### Actions
 
-Actions are what a task executes. A task can have one or more actions. An action can be any Cosmos SDK message that is allowed by CronCat. For security purposes, not all messages are allowed. You may see the allowed messages in the [`cw-croncat-core crate`](https://docs.rs/cw-croncat-core/0.1.5/cw_croncat_core/msg/struct.TaskRequest.html#method.is_valid_msg_calculate_usage). Please feel free to reach out (DM on [Twitter](https://twitter.com/croncats), please.) if there are exciting use cases to unlock from other messages.
+Actions are what a task executes. A task can have one or more actions. An action can be any Cosmos SDK message that is allowed by CronCat. For security purposes, not all messages are allowed. You may see the allowed messages in the [`cw-croncat-core` crate](https://docs.rs/cw-croncat-core/0.1.5/cw_croncat_core/msg/struct.TaskRequest.html#method.is_valid_msg_calculate_usage). Please feel free to reach out (DM on [Twitter](https://twitter.com/croncats), please.) if there are exciting use cases to unlock from other messages.
 
 ### Queries & Transforms
+
+Queries and transforms are an incredibly powerful aspect to tasks, so we'll take some time explaining this one.
+
+A query and transform can work in coordination to "insert" a value into an action. For example, a CronCat member created [this script](https://github.com/CronCats/cw-croncat/blob/3bf16277abc4b5c3a6b8affef5814bd0bc08e2bb/scripts/uni-testnet/create-auto-execute-dao-task.sh), which automatically executes a DAO DAO proposal after it passes.
+
+How it works is this… A single **action** is specified. It calls a DAO smart contract at the method `execute`, passing these parameters: `{"proposal_id":""}`. Note that typically, this message would be sent with a `proposal_id`, but it is empty. That's because the `proposal_id` will be filled in using queries and transforms.
+
+First, we start with the query. Without getting too far in the weeds, the CronCat manager has an association with a "rules" smart contract. (Note: this is subject to change in the future as CronCat explores gas efficiencies.) There's a query set up to find passed DAO proposals. For those unfamiliar with DAO DAO, a proposal is submitted, members vote on it and if it passes, there is a final step to "execute" the task, which any account can do. The task created by script linked earlier will automatically execute the proposal, but it starts by querying to find proposals whose status is `passed`, which means they're not executed yet.
+
+Once the query returns a proposal ID, the **transform** section of the task is utilized.
 
 ### Fee
 
