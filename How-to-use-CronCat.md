@@ -67,9 +67,46 @@ A fee is included with each task. This fee will cover the gas costs of executing
 
 ## Examples
 
-### Using `junod`
-
 ### Shell script
+
+Here we're using [`junod`](https://docs.junonetwork.io/validators/getting-setup) which is the Juno daemon that can act as a helpful CLI of sorts to query, execute, sign transactions, etc.
+
+The scripts creates a task that will call CronCat itself at the `tick` method. We share this example on purpose since it's a special task that can only be created by the "owner" of the smart contract to avoid potential security issues. You can see the `tick` method under the `actions` array, inside the `msg` » `wasm` » `execute` section, there's a nested `msg` key containing: `eyAidGljayI6IHt9IH0K` which is `{ "tick": {} }` base64-encoded.
+
+```sh
+#!/bin/bash
+
+TICK_TASK='{
+             "create_task": {
+               "task": {
+                 "interval": {
+                   "Block": 1000
+                 },
+                 "boundary": null,
+                 "cw20_coins": [],
+                 "stop_on_fail": false,
+                 "actions": [
+                   {
+                     "msg": {
+                       "wasm": {
+                         "execute": {
+                           "contract_addr": "juno174ncqgapq7fudqj64ut4ue47gevlqp93guecjelnkquruvnpjdgsuk046w",
+                           "msg": "eyAidGljayI6IHt9IH0K",
+                           "funds": []
+                         }
+                       }
+                     },
+                     "gas_limit": 300000
+                   }
+                 ]
+               }
+             }
+           }'
+
+echo $TICK_TASK
+
+junod tx wasm execute juno174ncqgapq7fudqj64ut4ue47gevlqp93guecjelnkquruvnpjdgsuk046w "$TICK_TASK" --amount 60000000ujunox --from mikereg --node https://juno-testnet-rpc.polkachu.com:443 --chain-id uni-5 --gas-prices 0.025ujunox --gas auto --gas-adjustment 1.3 -b block -y -o json | jq | head -n 42
+```
 
 ### From a smart contract
 
