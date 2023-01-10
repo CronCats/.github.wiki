@@ -59,9 +59,11 @@ How it works is this… A single **action** is specified. It calls a DAO smart c
 
 First, we start with the query. Without getting too far in the weeds, the CronCat manager has an association with a "rules" smart contract. (Note: this is subject to change in the future as CronCat explores gas efficiencies.) There's a query set up to find passed DAO proposals. For those unfamiliar with DAO DAO, a proposal is submitted, members vote on it and if it passes, there is a final step to "execute" the task, which any account can do. The task created by script linked earlier will automatically execute the proposal, but it starts by querying to find proposals whose status is `passed`, which means they're not executed yet.
 
-Once the query returns a proposal ID, the **transform** section of the task is utilized.
+Once the query returns a proposal ID, the **transform** section of the task is utilized. Since there can be multiple actions and multiple queries, the transform section uses indices to determine where the returned query value should be inserted. In the case of the script in question, it fills in the aforementioned `proposal_id`.
 
 ### Fee
+
+A fee is included with each task. This fee will cover the gas costs of executing the transaction, plus paying the decentralized agent and DAO a modest percentage. For tasks that are meant to be recurring, this fee is tracked and automatically reduced upon each execution. When a recurring task no longer has the balance necessary to cover a subsequent execution (or the boundaries deem it should end) the remaining balance is returned to the task creator.
 
 ## Examples
 
