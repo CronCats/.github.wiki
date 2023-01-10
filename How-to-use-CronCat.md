@@ -42,10 +42,12 @@ Let's take a toy example: perhaps an art project wants to mint NFTs every hour f
 
 Boundaries have [two types](https://github.com/CronCats/cw-croncat/blob/3bf16277abc4b5c3a6b8affef5814bd0bc08e2bb/packages/cw-croncat-core/src/types.rs#L90-L99):
 
-- Height
-- Time
+- Height: the block height to start/end
+- Time: a timestamp (unsigned 64-bit integer representing nanoseconds since Unix epoch)
 
 ### Actions
+
+Actions are what a task executes. A task can have one or more actions. An action can be any Cosmos SDK message that is allowed by CronCat. For security purposes, not all messages are allowed. You may see the allowed messages in the [`cw-croncat-core crate`](https://docs.rs/cw-croncat-core/0.1.5/cw_croncat_core/msg/struct.TaskRequest.html#method.is_valid_msg_calculate_usage). Please feel free to reach out (DM on [Twitter](https://twitter.com/croncats), please.) if there are exciting use cases to unlock from other messages.
 
 ### Queries & Transforms
 
