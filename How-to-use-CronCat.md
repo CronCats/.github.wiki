@@ -85,7 +85,14 @@ Why enforce/recommend a smaller group of agents? In order to have agents be suff
 
 ### Daemon behavior
 
-When the agent daemon is running it will be doing a few things. The most significant interaction is when the agent fulfills a task. From a high-level, this is like sending in a "blank transaction" with gas. The gas will be used to perform cross-contract calls as described in the CronCat task. The agent is then rewarded with the gas they sent plus an extra percentage. The stored amount is called the reward, and the agent can claim the reward by calling LEFTOFF
+When the agent daemon is running it will be doing a few things. The most significant interaction is when the agent fulfills a task. From a high-level, this is like sending in a "blank transaction" with gas. The gas will be used to perform cross-contract calls as described in the CronCat task. The agent is then rewarded with the gas they sent plus an extra percentage. The stored amount is called the reward, and the agent can claim the reward by calling a method. This method will be on the CronCat Manager contract and not the Agent. This was a deliberate decision. Anyway, the agents withdraws rewards by calling the Manager at `withdraw_agent_rewards`.
+
+When the agent fulfills a task, it means they've checked that there are tasks to do, and then sends execute messages for the tasks they're on the hook for. Important: the agent doesn't know which task they'll execute, just that a task(s) exist that your agent is on the hook for. There are basic stats saved on agent participation, to ensure active agents remain active.
+
+The agent queries the Agent contract at `get_agent_tasks`. This will return the number of "Cron tasks" as well as the number of "Block tasks" which refer to the two categories of tasks we have. (At the time of this writing, and in discussion to modify.)
+
+Let's say the agent queries and hears there are 10 + 9 total tasks to execute, the next step is to call `proxy_call` on the Manager contract.
+
 The agent queries every few blocks. It checks its status by querying the Agent contract at `get_agent` and providing one parameter `account_id` with the agent's address.
 
 ## Examples
