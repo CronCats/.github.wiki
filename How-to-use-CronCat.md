@@ -67,7 +67,29 @@ A fee is included with each task. This fee will cover the gas costs of executing
 
 ## Agents
 
-Agents are off-chain daemons that can run on low-power devices. The agents are the ones who fulfill the tasks on-chain. They have to register to become an agent. This places them in a pending queue, with other potential agents. As the number of tasks increases, a ratio (saved in configuration) determines whether another pending agent should be allowed to become active.
+Agents are off-chain daemons that can run on low-power devices. The agents are the ones who fulfill the tasks on-chain. They have to register to become an agent. This places them in a pending queue, with other potential agents. As the number of tasks increases, a ratio (saved in configuration) determines whether another pending agent should be allowed to become active. Being in the active queue means being responsible for fulfilling tasks. If an agent stops being productive, it will be removed. Agents earn rewards based on a proportion of the gas spent each time they fulfill a task, so it's worthwhile.
+
+### Changing status
+
+The agent's status is an enum. 
+
+- Active — agent is in the active set
+- Pending — agent is in the pending queue
+- Nominated — agent may now call the `check_in_agent` method in order to be placed in the active set
+
+An agent registers (starting in the pending queue) when it calls `register_agent` on the Agent contract.
+
+Note: agents can also be removed from the active set if the number of tasks drops enough to where it's recommended to return to a smaller subset.
+
+Why enforce/recommend a smaller group of agents? In order to have agents be sufficiently incentivized to keep their daemon running, this decision was made in order to avoid a highly unprofitable situation for the agent community.
+
+###
+
+When the agent daemon is running it will be doing a few things.
+
+### Checking its status 
+
+The agent queries every few blocks. It checks its status by querying the Agent contract at `get_agent` and providing one parameter `account_id` with the agent's address.
 
 ## Examples
 
