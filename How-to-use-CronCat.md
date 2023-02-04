@@ -15,7 +15,9 @@ There are different kinds of tasks that can be created. By specifying a task **i
 
 Later in this page, we'll cover how the agent works, how anyone can sign up (on-chain) to be an agent, and everything else you'll need to know.
 
-## Tasks
+---
+
+# Tasks
 
 When a task is created, it's given several important pieces of information:
 
@@ -65,7 +67,9 @@ Once the query returns a proposal ID, the **transform** section of the task is u
 
 A fee is included with each task. This fee will cover the gas costs of executing the transaction, plus paying the decentralized agent and DAO a modest percentage. For tasks that are meant to be recurring, this fee is tracked and automatically reduced upon each execution. When a recurring task no longer has the balance necessary to cover a subsequent execution (or the boundaries deem it should end) the remaining balance is returned to the task creator.
 
-## Contracts
+---
+
+# Contracts
 
 ### Manager
 
@@ -97,7 +101,9 @@ It also contains configuration that can only be updated by the CronCat factory c
 
   If an agent is offline or otherwise unresponsive, they may be ejected. It's possible this value will remove active agents if there was an oversaturation and the number of tasks decreases pass some threshold.
 
-## Agents
+---
+
+# Agents
 
 Agents are off-chain daemons that can run on low-power devices. The agents are the ones who fulfill the tasks on-chain. They have to register to become an agent. This places them in a pending queue, with other potential agents. As the number of tasks increases, a ratio (saved in configuration) determines whether another pending agent should be allowed to become active. Being in the active queue means being responsible for fulfilling tasks. If an agent stops being productive, it will be removed. Agents earn rewards based on a proportion of the gas spent each time they fulfill a task, so it's worthwhile.
 
