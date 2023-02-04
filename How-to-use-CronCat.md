@@ -77,6 +77,8 @@ The manager coordinates how tasks get assigned to agents, and whether those task
 
 The `proxy_call` method is an important piece of the manager. For trivial tasks — those without queries and transforms — agents call `proxy_call` with no arguments. For tasks that do "if-this-then-that" with their tasks through CronCat queries and transforms, an argument is sent to `proxy_call` providing the `task_hash` to the task that has been determined to be ready to execute. (Of course, on the smart contract level all criteria is checked again before any execution occurs.)
 
+See [Manager README](https://github.com/CronCats/cw-croncat/tree/beta/split-0.0.0/contracts/croncat-manager)
+
 ### Agents
 
 Keeps track of the agents:
@@ -100,6 +102,31 @@ It also contains configuration that can only be updated by the CronCat factory c
 - `agents_eject_threshold`
 
   If an agent is offline or otherwise unresponsive, they may be ejected. It's possible this value will remove active agents if there was an oversaturation and the number of tasks decreases pass some threshold.
+
+See [Agent README](https://github.com/CronCats/cw-croncat/tree/beta/split-0.0.0/contracts/croncat-agents)
+
+## Tasks
+
+Keeps track of the tasks that are created and acts as the entry point for `create_task` which is an important function. End users and smart contracts can create tasks, giving criteria on when and how and what it should execute.
+
+A task can be removed by the owner. (There is also a failsafe to remove a task from a CronCat DAO vote.)
+
+A task can also be "refilled" with native tokens. This is particularly useful for recurring tasks. The method to add native tokens does not exist on the Task contract but instead on the Manager, at `refill_task_balance` and providing the `task_hash`. There is also an intuitive twin command for cw20s, at `refill_task_cw20_balance`.
+
+When a task is removed, the owner is returned the amount of funds owed to them. At this time, that is the amount they included upon task creation.
+
+## Factory
+
+Keeps track of the CronCat contracts and their versions.
+
+The intent is for the factory to set the owner to the CronCat DAO on DAO DAO. When a new version is ready to be released, we currently truncate semantic versioning to just contain a major and minor version, then allow the factory to instantiate it. The updated contract will be stored, and the `code_id` provided (along with other fields) to the `deploy` method.
+
+The factory's address is propagated to the various contracts, and they'll store it in their state, so they can reference factory's state they need to reference.
+
+For instance,  
+
+Controls the versioning of the 
+
 
 ---
 
