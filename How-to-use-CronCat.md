@@ -19,6 +19,8 @@ Later in this page, we'll cover how the agent works, how anyone can sign up (on-
 
 # Tasks
 
+A CronCat task is created by an end user or another contract to schedule the execution of an action at a later time. This can be done once, in a recurring fashion, only when certain conditions are met, etc.
+
 When a task is created, it's given several important pieces of information:
 
 - Interval: when and how often the task should execute
@@ -71,7 +73,7 @@ A fee is included with each task. This fee will cover the gas costs of executing
 
 # Contracts
 
-### Manager
+## Manager
 
 The manager coordinates how tasks get assigned to agents, and whether those tasks are getting done.
 
@@ -79,7 +81,7 @@ The `proxy_call` method is an important piece of the manager. For trivial tasks 
 
 See [Manager README](https://github.com/CronCats/cw-croncat/tree/beta/split-0.0.0/contracts/croncat-manager)
 
-### Agents
+## Agents
 
 Keeps track of the agents:
 - which are active
