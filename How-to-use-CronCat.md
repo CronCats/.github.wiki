@@ -207,6 +207,18 @@ You can check that the number of tasks have increased by querying the Task contr
 
 ### From a smart contract
 
+Other dApps can create CronCat tasks from their smart contracts, allowing them to automate logic, clean up state, etc.
+
+Since CronCat architecture includes a factory, we'll show an example of the following scenario…
+
+#### Scenario
+
+The CronCat factory exists on chain, where the factory address has been saved to another dApp's contract state.
+
+The other dApp, in this case, is a simple contract that creates a CronCat task to call `toggle` on another smart contract that stores and changes a boolean in its state.
+
+A user calls a contract, providing the `croncat_factory_address` and the address to the smart contract they wish to call
+
 We'll show a snippet below, that's taken from the [full example here](https://github.com/mikedotexe/cw-boolean-contract-caller).
 
 ```rs
