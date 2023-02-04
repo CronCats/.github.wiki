@@ -65,6 +65,14 @@ Once the query returns a proposal ID, the **transform** section of the task is u
 
 A fee is included with each task. This fee will cover the gas costs of executing the transaction, plus paying the decentralized agent and DAO a modest percentage. For tasks that are meant to be recurring, this fee is tracked and automatically reduced upon each execution. When a recurring task no longer has the balance necessary to cover a subsequent execution (or the boundaries deem it should end) the remaining balance is returned to the task creator.
 
+## Contracts
+
+### Manager
+
+The manager coordinates how tasks get assigned to agents, and whether those tasks are getting done.
+
+The `proxy_call` method is an important piece of the manager. For trivial tasks — those without queries and transforms — agents call `proxy_call` with no arguments. For tasks that do "if-this-then-that" with their tasks through CronCat queries and transforms, an argument is sent to `proxy_call` providing the `task_hash` to the task that has been determined to be ready to execute. (Of course, on the smart contract level all criteria is checked again before any execution occurs.)
+
 ## Agents
 
 Agents are off-chain daemons that can run on low-power devices. The agents are the ones who fulfill the tasks on-chain. They have to register to become an agent. This places them in a pending queue, with other potential agents. As the number of tasks increases, a ratio (saved in configuration) determines whether another pending agent should be allowed to become active. Being in the active queue means being responsible for fulfilling tasks. If an agent stops being productive, it will be removed. Agents earn rewards based on a proportion of the gas spent each time they fulfill a task, so it's worthwhile.
