@@ -123,10 +123,7 @@ The intent is for the factory to set the owner to the CronCat DAO on DAO DAO. Wh
 
 The factory's address is propagated to the various contracts, and they'll store it in their state, so they can reference factory's state they need to reference.
 
-For instance,  
-
-Controls the versioning of the 
-
+For instance, during task creation the Task contract, it checks the state of the Factory contract to get the Manager contract's address, so it can send a message to it during the response.
 
 ---
 
