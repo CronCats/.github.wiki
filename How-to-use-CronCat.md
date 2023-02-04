@@ -174,10 +174,9 @@ TICK_TASK='{
              "create_task": {
                "task": {
                  "interval": {
-                   "Block": 1000
+                   "block": 100
                  },
                  "boundary": null,
-                 "cw20_coins": [],
                  "stop_on_fail": false,
                  "actions": [
                    {
@@ -192,7 +191,9 @@ TICK_TASK='{
                      },
                      "gas_limit": 300000
                    }
-                 ]
+                 ],
+                 "queries": null,
+                 "transforms": null
                }
              }
            }'
