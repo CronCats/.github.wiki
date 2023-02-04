@@ -73,6 +73,30 @@ The manager coordinates how tasks get assigned to agents, and whether those task
 
 The `proxy_call` method is an important piece of the manager. For trivial tasks — those without queries and transforms — agents call `proxy_call` with no arguments. For tasks that do "if-this-then-that" with their tasks through CronCat queries and transforms, an argument is sent to `proxy_call` providing the `task_hash` to the task that has been determined to be ready to execute. (Of course, on the smart contract level all criteria is checked again before any execution occurs.)
 
+### Agents
+
+Keeps track of the agents:
+- which are active
+- which are pending
+- the agent's "track record" for fulfilling tasks
+
+It also contains configuration that can only be updated by the CronCat factory contract, controlled solely by the CronCat DAO. This configuration includes items like:
+- `min_tasks_per_agent`
+
+  This is essentially used as a ratio, "one agent should handle this many tasks, if not more." It is used to determine when to let a pending agent into the active set.
+
+- `agent_nomination_duration`
+  
+  When tasks increase such that a new agent can be let in, we cannot guarantee that the first pending agent is still online and will respond. We must wait a given duration before opening up the slot to the next person in line, and the next… This field determines that duration that we wait.
+
+- `min_coins_for_agent_registration`
+
+  There's a small check during agent registration to ensure there's a minimal, base amount making them capable of performing as an agent. This will use the `denom` associated with the Manager contract.
+
+- `agents_eject_threshold`
+
+  If an agent is offline or otherwise unresponsive, they may be ejected. It's possible this value will remove active agents if there was an oversaturation and the number of tasks decreases pass some threshold.
+
 ## Agents
 
 Agents are off-chain daemons that can run on low-power devices. The agents are the ones who fulfill the tasks on-chain. They have to register to become an agent. This places them in a pending queue, with other potential agents. As the number of tasks increases, a ratio (saved in configuration) determines whether another pending agent should be allowed to become active. Being in the active queue means being responsible for fulfilling tasks. If an agent stops being productive, it will be removed. Agents earn rewards based on a proportion of the gas spent each time they fulfill a task, so it's worthwhile.
@@ -97,11 +121,11 @@ When the agent daemon is running it will be doing a few things. The most signifi
 
 When the agent fulfills a task, it means they've checked that there are tasks to do, and then sends execute messages for the tasks they're on the hook for. Important: the agent doesn't know which task they'll execute, just that a task(s) exist that your agent is on the hook for. There are basic stats saved on agent participation, to ensure active agents remain active.
 
-The agent queries the Agent contract at `get_agent_tasks`. This will return the number of "Cron tasks" as well as the number of "Block tasks" which refer to the two categories of tasks we have. (At the time of this writing, and in discussion to modify.)
+The agent queries the Agent contract at `get_agent_tasks`. This will return the number of "Cron tasks" as well as the number of "Block tasks" which refer to the two categories of tasks we have. (At the time of this writing, and in discussion to explore approaches for future releases.)
 
-Let's say the agent queries and hears there are 10 + 9 total tasks to execute, the next step is to call `proxy_call` on the Manager contract.
+Let's say the agent queries and hears there are 10 + 9 total tasks to execute, the next step is to call `proxy_call` on the Manager contract. (See previous section about `proxy_call` having an optional argument for event-based tasks.)
 
-The agent queries every few blocks. It checks its status by querying the Agent contract at `get_agent` and providing one parameter `account_id` with the agent's address.
+Another thing an agent daemon does is query its status every few blocks. It checks its status by querying the Agent contract at `get_agent` and providing one parameter `account_id` with the agent's address.
 
 ## Examples
 
