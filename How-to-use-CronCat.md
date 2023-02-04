@@ -83,12 +83,9 @@ Note: agents can also be removed from the active set if the number of tasks drop
 
 Why enforce/recommend a smaller group of agents? In order to have agents be sufficiently incentivized to keep their daemon running, this decision was made in order to avoid a highly unprofitable situation for the agent community.
 
-###
+### Daemon behavior
 
-When the agent daemon is running it will be doing a few things.
-
-### Checking its status 
-
+When the agent daemon is running it will be doing a few things. The most significant interaction is when the agent fulfills a task. From a high-level, this is like sending in a "blank transaction" with gas. The gas will be used to perform cross-contract calls as described in the CronCat task. The agent is then rewarded with the gas they sent plus an extra percentage. The stored amount is called the reward, and the agent can claim the reward by calling LEFTOFF
 The agent queries every few blocks. It checks its status by querying the Agent contract at `get_agent` and providing one parameter `account_id` with the agent's address.
 
 ## Examples
