@@ -183,8 +183,8 @@ TICK_TASK='{
                      "msg": {
                        "wasm": {
                          "execute": {
-                           "contract_addr": "juno174ncqgapq7fudqj64ut4ue47gevlqp93guecjelnkquruvnpjdgsuk046w",
-                           "msg": "eyAidGljayI6IHt9IH0K",
+                           "contract_addr": "stars1p0a8da8t7d39lcahlex3vpqxv8vank3lxkqe27j3hll5mse3kcjsupj08r",
+                           "msg": "eyJteV9tZXRob2QiOnsiYXJnMSI6ImZvbyJ9fQ==",
                            "funds": []
                          }
                        }
@@ -198,11 +198,76 @@ TICK_TASK='{
              }
            }'
 
-echo $TICK_TASK
-
-junod tx wasm execute juno174ncqgapq7fudqj64ut4ue47gevlqp93guecjelnkquruvnpjdgsuk046w "$TICK_TASK" --amount 60000000ujunox --from mikereg --node https://juno-testnet-rpc.polkachu.com:443 --chain-id uni-5 --gas-prices 0.025ujunox --gas auto --gas-adjustment 1.3 -b block -y -o json | jq | head -n 42
+starsd tx wasm execute stars15sv4c3mner64rm748rq593hdfq376uklyzan4c6a7sjzap6t7rqsp84gkk "$TICK_TASK" --node https://rpc.elgafar-1.stargaze-apis.com:443 --chain-id elgafar-1 --gas-prices 0.025ustars --gas-adjustment 1.7 --gas auto -b block --from youruser -o json -y --amount 1000000ustars | jq | head -n 42
 ```
 
+You can check that the number of tasks have increased by querying the Task contract at `tasks_total`:
+
+    starsd q wasm contract-state smart stars15sv4c3mner64rm748rq593hdfq376uklyzan4c6a7sjzap6t7rqsp84gkk '{"tasks_total":{}}' --node https://rpc.elgafar-1.stargaze-apis.com:443 --chain-id elgafar-1
+
 ### From a smart contract
+
+We'll show a snippet below, that's taken from the [full example here](https://github.com/mikedotexe/cw-boolean-contract-caller).
+
+```rs
+let tasks_name: String = String::from("tasks");
+
+// Ask the CronCat Factory contract what the latest task contract address is
+// then we'll call `create_task` on the provided Task contract
+let query_factory_msg = LatestContract {
+    contract_name: tasks_name.clone(),
+};
+let latest_contract_res: ContractMetadataResponse = deps.querier.query_wasm_smart(&croncat_factory_address, &query_factory_msg)?;
+
+// Check validity of result
+if latest_contract_res.metadata.is_none() {
+    return Err(ContractError::CustomError {
+        code: "NO_SUCH_CONTRACT_NAME_ON_FACTORY".to_string(),
+        msg: format!("Did not find contract '{}' on factory contract {}", tasks_name, croncat_factory_address),
+    })
+}
+
+let tasks_address = latest_contract_res.metadata.unwrap().contract_addr;
+
+let croncat_task = TaskRequest {
+    interval: Interval::Block(1),
+    boundary: None,
+    stop_on_fail: false,
+    actions: vec![Action {
+        msg: Wasm(Execute {
+            contract_addr: boolean_address.clone().into_string(),
+            msg: to_binary(
+                &BooleanContractExecuteMsg::Toggle {},
+            )?,
+            funds: vec![],
+        }),
+        gas_limit: Some(150_000), // fine tune gas here
+    }],
+    queries: None,
+    transforms: None,
+    cw20: None,
+};
+
+let create_task_msg = Wasm(Execute {
+    contract_addr: String::from(tasks_address.clone()),
+    msg: to_binary(
+        &CreateTask {
+            task: Box::new(croncat_task),
+        },
+    )?,
+    funds: info.funds,
+});
+
+let sub_message = SubMsg::reply_on_error(create_task_msg, REPLY_CRONCAT_TASK_CREATION);
+
+Ok(Response::new()
+    .add_attribute("croncat_factory_address", croncat_factory_address)
+    .add_attribute("boolean_address", boolean_address)
+    .add_attribute("tasks_address", tasks_address)
+    .add_submessage(sub_message)
+)
+```
+
+[source here](https://github.com/mikedotexe/cw-boolean-contract-caller/blob/6e52d211607bf08d657b0284842b96abe639decf/src/entry_points/execute/make_croncat_task.rs#L22-L77)
 
 ### Using CosmJS
