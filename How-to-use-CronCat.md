@@ -282,4 +282,6 @@ Ok(Response::new()
 
 [source here](https://github.com/mikedotexe/cw-boolean-contract-caller/blob/6e52d211607bf08d657b0284842b96abe639decf/src/entry_points/execute/make_croncat_task.rs#L22-L77)
 
+Let's explain what's happening here… So the various CronCat contracts are created by the Factory contract. A dApp that wishes to integrate with CronCat only needs to know the CronCat factory address. The versioning system will handle all kinds of queries, but the easy one we'll call in this example is the `latest_contract` method on the Factory contract, providing it the `contract
+
 ### Using CosmJS
