@@ -159,9 +159,9 @@ Let's say the agent queries and hears there are 10 + 9 total tasks to execute, t
 
 Another thing an agent daemon does is query its status every few blocks. It checks its status by querying the Agent contract at `get_agent` and providing one parameter `account_id` with the agent's address.
 
-## Examples
+# Examples
 
-### Shell script
+## Shell script / terminal
 
 Here we're using [`junod`](https://docs.junonetwork.io/validators/getting-setup) which is the Juno daemon that can act as a helpful CLI of sorts to query, execute, sign transactions, etc.
 
@@ -205,13 +205,13 @@ You can check that the number of tasks have increased by querying the Task contr
 
     starsd q wasm contract-state smart stars15sv4c3mner64rm748rq593hdfq376uklyzan4c6a7sjzap6t7rqsp84gkk '{"tasks_total":{}}' --node https://rpc.elgafar-1.stargaze-apis.com:443 --chain-id elgafar-1
 
-### From a smart contract
+## From a smart contract
 
 Other dApps can create CronCat tasks from their smart contracts, allowing them to automate logic, clean up state, etc.
 
 Since CronCat architecture includes a factory, we'll show an example of the following scenario…
 
-#### Scenario
+### Scenario
 
 The CronCat factory exists on chain, where the factory address has been saved to another dApp's contract state.
 
@@ -310,6 +310,10 @@ let my_wasm_execute_msg = Wasm(Execute {
 });
 ```
 
-The example then wraps the details of the Action into a `TaskRequest` object, and sends that payload as the value to the first and only argument to the Task contract's `create_task` method, `task`.
+The example then wraps the details of the Action into a `TaskRequest` object, and sends that payload as the value to the first and only argument (`task`) to the Task contract's `create_task` method.
 
-### Using CosmJS
+## Using CosmJS
+
+CosmJS has impressive coverage of CosmWasm functionality, including encoding and utilities that marshal blockchain data into their appropriate types that are useful during development.
+
+Here's an implementation that takes an environment variable for a seed phrase, derives the key and performs task creation.
