@@ -282,6 +282,22 @@ Ok(Response::new()
 
 [source here](https://github.com/mikedotexe/cw-boolean-contract-caller/blob/6e52d211607bf08d657b0284842b96abe639decf/src/entry_points/execute/make_croncat_task.rs#L22-L77)
 
-Let's explain what's happening here… So the various CronCat contracts are created by the Factory contract. A dApp that wishes to integrate with CronCat only needs to know the CronCat factory address. The versioning system will handle all kinds of queries, but the easy one we'll call in this example is the `latest_contract` method on the Factory contract, providing it the `contract
+Let's explain what's happening here… So the various CronCat contracts are created by the Factory contract. A dApp that wishes to integrate with CronCat only needs to know the CronCat factory address. The versioning system will handle all kinds of queries, but the easy one we'll call in this example is the `latest_contract` method on the Factory contract, providing it the `contract_name` of "tasks" to it.
+
+This query returns the contract address of the most recent version of the `tasks` contract. 
+
+We knew the contract's name was "tasks" in this case. If you wish, you can see all the contract names by calling the Factory's method `contract_names`, which follows the pagination pattern, offering optional `from_index` and `limit`.
+
+Now that our example contract has the address of the Task contract, it can create the task. It creates a Task with one Action. This Action is an execute contract call with a message containing information on the method and the params to call. In our example, this message is:
+
+```json
+{
+  "toggle": {}
+}
+```
+
+Note that CosmWasm's Rust macros make it easy for us to use `to_binary` on our structs and enums annotated with `#[cw_serde]`, making the creation of a Task simple.
+
+The example then wraps the details of the Action into a `TaskRequest` object, and sends that payload as the value to the first and only argument to the Task contract's `create_task` method, `task`.
 
 ### Using CosmJS
