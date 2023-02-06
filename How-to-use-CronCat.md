@@ -312,8 +312,8 @@ let my_wasm_execute_msg = Wasm(Execute {
 
 The example then wraps the details of the Action into a `TaskRequest` object, and sends that payload as the value to the first and only argument (`task`) to the Task contract's `create_task` method.
 
-## Using CosmJS
+<!-- ## Using CosmJS -->
 
-CosmJS has impressive coverage of CosmWasm functionality, including encoding and utilities that marshal blockchain data into their appropriate types that are useful during development.
+<!-- CosmJS has impressive coverage of CosmWasm functionality, including encoding and utilities that marshal blockchain data into their appropriate types that are useful during development.  -->
 
-Here's an implementation that takes an environment variable for a seed phrase, derives the key and performs task creation.
+<!-- Here's an implementation that takes an environment variable for a seed phrase, derives the key and performs task creation.  -->
