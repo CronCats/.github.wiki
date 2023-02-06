@@ -7,6 +7,14 @@ For those who might be seeking a "how it works" article, here are a couple of gr
 - https://medium.com/osmosis/osmosis-ecosystem-spotlight-croncat-cd52862790d2
 - https://docs.cron.cat
 
+To build, optimize, and deploy the contracts:
+
+```sh
+just build
+just optimize
+just deploy
+```
+
 ## Overview
 
 For an end user, project, or blockchain, CronCat brings automation by allowing accounts or smart contracts to create **tasks**. These tasks execute with the help of an **agent network**.
